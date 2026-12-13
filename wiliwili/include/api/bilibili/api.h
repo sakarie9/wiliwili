@@ -100,7 +100,7 @@ const std::string VideoDanmaku = _apiBase + "/x/v1/dm/list.so";
 const std::string VideoHighlight = _bvcBase + "/pbp/data";
 
 /// SponsorBlock 跳过广告
-const std::string SponsorBlockSkipSegments = "//bsbsb.top/api/skipSegments";
+const std::string SponsorBlockSkipSegments = "//bsb.prts.cc/api/skipSegments";
 /// 获取视频快照（缩略图）
 const std::string VideoSnapshot = _apiBase + "/x/player/videoshot";
 /// 获取直播弹幕token
