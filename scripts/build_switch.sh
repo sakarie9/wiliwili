@@ -9,8 +9,10 @@ git config --global --add safe.directory `pwd`
 
 BASE_URL="https://github.com/xfangfang/wiliwili/releases/download/v0.1.0/"
 
+# Build patched switch-ffmpeg from source (prebuilt 7.1-1 lacks the nvtegra UAF fix)
+bash scripts/build_switch_ffmpeg.sh
+
 PKGS=(
-    "switch-ffmpeg-7.1-1-any.pkg.tar.zst"
     "switch-libmpv-0.36.0-3-any.pkg.tar.zst"
     "switch-nspmini-48d4fc2-1-any.pkg.tar.xz"
     "hacBrewPack-3.05-1-any.pkg.tar.zst"
@@ -19,6 +21,7 @@ for PKG in "${PKGS[@]}"; do
     [ -f "${PKG}" ] || curl -LO ${BASE_URL}${PKG}
     dkp-pacman -U --noconfirm ${PKG}
 done
+
 
 cmake -B ${BUILD_DIR} -DCMAKE_BUILD_TYPE=Release -DBUILTIN_NSP=ON -DPLATFORM_SWITCH=ON -DBRLS_UNITY_BUILD=ON -DCMAKE_UNITY_BUILD_BATCH_SIZE=16
 make -C ${BUILD_DIR} wiliwili.nro -j$(nproc)
